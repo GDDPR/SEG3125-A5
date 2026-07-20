@@ -5,10 +5,10 @@ import { Row, Col } from 'react-bootstrap';
 import NavigationBar from './components/NavigationBar';
 import Section from './components/Section';
 import ProjectCard from './components/ProjectCard';
-import ComingSoonPage from './components/ComingSoonPage';
 import DoctorOfficePage from './components/doctorOffice/DoctorOfficePage';
 import MemoryGame from './components/memoryGame/MemoryGame';
 import EcommercePage from './components/ecommerce/EcommercePage';
+import GlobalMarketDashboard from './components/analytics/GlobalMarketDashboard';
 
 import storeImage from './assets/store.png'
 import gameImage from './assets/game.jpg'
@@ -23,7 +23,8 @@ function App() {
     const isServicePage = location.pathname.startsWith('/service');
     const isMemoryGamePage = location.pathname.startsWith('/memory-game');
     const isEcommercePage = location.pathname.startsWith('/ecommerce');
-    const isStandalonePage = isServicePage || isMemoryGamePage || isEcommercePage;
+    const isAnalyticsPage = location.pathname.startsWith('/analytics');
+    const isStandalonePage = isServicePage || isMemoryGamePage || isEcommercePage || isAnalyticsPage;
 
     useEffect(() => {
         const sectionId = location.state?.scrollTo;
@@ -39,7 +40,7 @@ function App() {
     }
 
     return (
-        <div className={`${darkMode ? 'app dark-mode' : 'app'}${isServicePage ? ' service-app' : ''}${isMemoryGamePage ? ' memory-game-app' : ''}${isEcommercePage ? ' ecommerce-app' : ''}`}>
+        <div className={`${darkMode ? 'app dark-mode' : 'app'}${isServicePage ? ' service-app' : ''}${isMemoryGamePage ? ' memory-game-app' : ''}${isEcommercePage ? ' ecommerce-app' : ''}${isAnalyticsPage ? ' analytics-app' : ''}`}>
             {!isStandalonePage && (
                 <NavigationBar
                     darkMode={darkMode}
@@ -111,8 +112,9 @@ function App() {
 
                                   <Col lg={6}>
                                       <ProjectCard
-                                          title="Analytics Website"
-                                          description="Description for a future analytics website."
+                                          title="Global Market Explorer"
+                                          techStack="Assignment 5 / A5"
+                                          description="A bilingual interactive dashboard for exploring historical trends and yearly changes across major global stock market indices."
                                           image={dashboardImage}
                                           link="/analytics"
                                       />
@@ -137,12 +139,7 @@ function App() {
 
                 <Route
                     path="/analytics"
-                    element={
-                        <ComingSoonPage
-                            title="Analytics Website"
-                            description="This page will contain my future analytics/dashboard design project."
-                        />
-                    }
+                    element={<GlobalMarketDashboard />}
                 />
             </Routes>
         </div>

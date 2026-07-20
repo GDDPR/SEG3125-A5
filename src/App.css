@@ -322,8 +322,14 @@
 /* Doctor Office Service Site */
 
 .service-app::before,
-.service-app::after {
+.service-app::after,
+.analytics-app::before,
+.analytics-app::after {
   display: none;
+}
+
+.analytics-app {
+  background-color: #f5f7fa;
 }
 
 .doctor-site {

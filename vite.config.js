@@ -3,5 +3,5 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
     plugins: [react()],
-    base: '/SEG3125-A4/',
+    base: '/SEG3125-A5/',
 });
